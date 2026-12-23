@@ -1,6 +1,8 @@
 # Hyades — Simulador de Lente Gravitacional
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25580742.svg)](https://doi.org/10.5281/zenodo.25580742)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-3776AB.svg)](https://www.python.org/)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 
 **Hyades** é um simulador interativo de lente gravitacional forte, escrito em Python — batizado em homenagem ao aglomerado estelar das Híades, cujas estrelas posicionadas atrás do Sol durante o eclipse de 29 de maio de 1919 em Sobral (CE) confirmaram a deflexão gravitacional da luz. A imagem observada de uma galáxia de fundo é obtida por *ray tracing* inverso a partir da equação da lente fina, com distâncias de diâmetro angular em cosmologia ΛCDM plana, e é exibida ao lado de um esquema em perspectiva dos raios entre fonte, lente e observador. Dois perfis de massa estão implementados: **massa pontual** e **Esfera Isotérmica Singular (SIS)**.
 
@@ -19,6 +21,9 @@ O trabalho tem finalidade didática e acadêmica. Posição e forma das imagens 
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Limitações](#limitações)
 - [Referências](#referências)
+- [Autores](#autores)
+- [Como citar](#como-citar)
+- [Licença](#licença)
 
 ## Modelo físico
 
@@ -175,6 +180,9 @@ No PowerShell, defina antes `$env:QT_QPA_PLATFORM="offscreen"`. `gerar_figuras_r
 ```
 .
 ├── main.py                 Ponto de entrada e parâmetros iniciais
+├── requirements.txt        Dependências fixadas para reprodutibilidade
+├── CITATION.cff            Metadados de citação (CFF 1.2.0 / GitHub / Zenodo)
+├── LICENSE                 Licença MIT
 ├── core/
 │   ├── cosmologia.py       Distâncias de diâmetro angular (Astropy)
 │   ├── equacoes.py         Raio de Einstein e equação da lente (pontual e SIS)
@@ -195,7 +203,7 @@ No PowerShell, defina antes `$env:QT_QPA_PLATFORM="offscreen"`. `gerar_figuras_r
     └── figuras/            Capturas, gráficos e imagens simuladas
 ```
 
-O [relatório técnico](docs/RELATORIO_TECNICO.md) detalha símbolos e unidades, a dedução de $\theta_E$, a construção dos raios, a precisão numérica e o desempenho. Ele foi redigido para a versão com lente de massa pontual; o perfil SIS está documentado neste README.
+O [relatório técnico](docs/RELATORIO_TECNICO.md) documenta a auditoria inicial (versão com massa pontual: símbolos, dedução de $\theta_E$, construção dos raios e precisão numérica). A documentação completa da versão atual (incluindo o perfil SIS, a regularização do centro singular, os 33 testes e o benchmark atualizado) encontra-se neste README e nos arquivos `docs/*.json`.
 
 ## Limitações
 
@@ -209,14 +217,35 @@ O [relatório técnico](docs/RELATORIO_TECNICO.md) detalha símbolos e unidades,
 ## Referências
 
 - Schneider, P.; Ehlers, J.; Falco, E. E. *Gravitational Lenses*. Berlin: Springer, 1992.
+- Schneider, P.; Kochanek, C. S.; Wambsganss, J. *Gravitational Lensing: Strong, Weak and Micro*. Berlin: Springer, 2006.
 - Narayan, R.; Bartelmann, M. *Lectures on Gravitational Lensing*. arXiv:astro-ph/9606001, 1996.
+- Lima, J. A. S.; Santos, R. C. Do eclipse solar de 1919 ao espetáculo das lentes gravitacionais. *Revista Brasileira de Ensino de Física*, 41, supl. 1, e20190199, 2019.
 - Planck Collaboration. Planck 2018 results. VI. Cosmological parameters. *Astronomy & Astrophysics*, 641, A6, 2020.
 - Astropy Collaboration. The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project. *The Astrophysical Journal*, 935, 167, 2022.
 
+## Autores
+
+Desenvolvido no Centro de Ciências Tecnológicas da **Universidade de Fortaleza (UNIFOR)**:
+
+- **Karen Moura Fernandes** — [ORCID 0009-0000-2713-0129](https://orcid.org/0009-0000-2713-0129)
+- **Matheus Najal Cruz** — [ORCID 0009-0008-8818-1948](https://orcid.org/0009-0008-8818-1948)
+- **Paulo Henrique Pereira Silva** (Orientação) — [ORCID 0000-0003-4265-2245](https://orcid.org/0000-0003-4265-2245)
+
 ## Como citar
 
-Se utilizar este simulador em atividades acadêmicas ou didáticas, consulte o arquivo [CITATION.cff](CITATION.cff) (ou utilize o botão **Cite this repository** no GitHub) e cite a versão arquivada no Zenodo: DOI [10.5281/zenodo.25580742](https://doi.org/10.5281/zenodo.25580742).
+Se utilizar o **Hyades** em atividades acadêmicas ou didáticas, consulte o arquivo [CITATION.cff](CITATION.cff) (ou o botão **Cite this repository** no GitHub) e cite a versão arquivada no Zenodo ([DOI 10.5281/zenodo.25580742](https://doi.org/10.5281/zenodo.25580742)):
+
+```bibtex
+@misc{hyades2026,
+  author    = {Fernandes, K. M. and Cruz, M. N. and Silva, P. H. P.},
+  title     = {Hyades: Simulador de Lente Gravitacional (vers{\~a}o 1.0.0)},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.25580742},
+  url       = {https://doi.org/10.5281/zenodo.25580742}
+}
+```
 
 ## Licença
 
-Distribuído sob a licença MIT; consulte [LICENSE](LICENSE). Copyright © 2026 Matheus Najal Cruz.
+Distribuído sob a licença MIT; consulte [LICENSE](LICENSE). Copyright © 2026 Karen Moura Fernandes e Matheus Najal Cruz.
