@@ -1,14 +1,17 @@
 {
-  "data": "2026-09-27",
-  "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
-  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "data": "2026-12-22",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "sistema": "Linux",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "arquitetura": "x86_64",
+  "cpus_logicas": 16,
   "versoes": {
     "numpy": "2.5.3",
     "astropy": "8.0.1",
+    "scipy": "1.18.1",
     "pyqtgraph": "0.14.0",
     "PyQt6": "6.11.0",
-    "scipy": "1.18.1",
-    "numba": "não instalado (ou sem metadados)"
+    "matplotlib": "3.11.2"
   },
   "qt": "6.11.0",
   "pyqt": "6.11.0",
@@ -23,6 +26,7 @@
     "chi_s_Mpc": 5312.075392455687,
     "thetaE_nominal_arcsec": 1.9958732118459093,
     "thetaE_UI_arcsec": 2.000304121670194,
+    "thetaE_SIS_UI_arcsec": 1.1403485803888849,
     "massa_UI_kg": 2.0088899999999998e+42,
     "massa_UI_solar": 1010000000000.0,
     "sigma_UI_arcsec": 0.20007686205968347,
@@ -43,108 +47,189 @@
   "benchmarks": [
     {
       "resolucao": 400,
-      "amostras": 20,
-      "mediana_ms": 15.962176999892108,
-      "p95_ms": 20.197643149413125,
-      "min_ms": 12.869210999269853,
-      "max_ms": 21.83326100021077
+      "amostras": 30,
+      "mediana_ms": 12.881074500000977,
+      "media_ms": 13.740867799999753,
+      "desvio_padrao_ms": 3.4048910409618705,
+      "p95_ms": 19.50484775000127,
+      "min_ms": 7.916233000003103,
+      "max_ms": 20.398145999998007
     },
     {
       "resolucao": 800,
-      "amostras": 20,
-      "mediana_ms": 79.78786800003945,
-      "p95_ms": 101.70617270005097,
-      "min_ms": 69.5551089993387,
-      "max_ms": 116.66593099926104
+      "amostras": 30,
+      "mediana_ms": 86.57528499999856,
+      "media_ms": 84.78488609999981,
+      "desvio_padrao_ms": 7.142537779923453,
+      "p95_ms": 93.4204945999987,
+      "min_ms": 69.48549799999881,
+      "max_ms": 97.26947200000069
     },
     {
       "resolucao": 1200,
-      "amostras": 20,
-      "mediana_ms": 157.2602120004376,
-      "p95_ms": 205.79568255020604,
-      "min_ms": 139.3808299999364,
-      "max_ms": 211.17539100032445
+      "amostras": 30,
+      "mediana_ms": 181.01142400000114,
+      "media_ms": 179.83966816666663,
+      "desvio_padrao_ms": 14.484308626226534,
+      "p95_ms": 204.417329050004,
+      "min_ms": 152.45566700000523,
+      "max_ms": 222.72412200000247
     }
   ],
+  "benchmarks_por_modelo": {
+    "pontual": [
+      {
+        "resolucao": 400,
+        "amostras": 30,
+        "mediana_ms": 12.881074500000977,
+        "media_ms": 13.740867799999753,
+        "desvio_padrao_ms": 3.4048910409618705,
+        "p95_ms": 19.50484775000127,
+        "min_ms": 7.916233000003103,
+        "max_ms": 20.398145999998007
+      },
+      {
+        "resolucao": 800,
+        "amostras": 30,
+        "mediana_ms": 86.57528499999856,
+        "media_ms": 84.78488609999981,
+        "desvio_padrao_ms": 7.142537779923453,
+        "p95_ms": 93.4204945999987,
+        "min_ms": 69.48549799999881,
+        "max_ms": 97.26947200000069
+      },
+      {
+        "resolucao": 1200,
+        "amostras": 30,
+        "mediana_ms": 181.01142400000114,
+        "media_ms": 179.83966816666663,
+        "desvio_padrao_ms": 14.484308626226534,
+        "p95_ms": 204.417329050004,
+        "min_ms": 152.45566700000523,
+        "max_ms": 222.72412200000247
+      }
+    ],
+    "sis": [
+      {
+        "resolucao": 400,
+        "amostras": 30,
+        "mediana_ms": 12.435599500001615,
+        "media_ms": 12.9352933333332,
+        "desvio_padrao_ms": 2.3539492807972167,
+        "p95_ms": 16.893337800000907,
+        "min_ms": 10.116333999995675,
+        "max_ms": 19.834840999997994
+      },
+      {
+        "resolucao": 800,
+        "amostras": 30,
+        "mediana_ms": 69.48079100000015,
+        "media_ms": 69.23541406666776,
+        "desvio_padrao_ms": 6.666109989286558,
+        "p95_ms": 76.78089325000136,
+        "min_ms": 57.83640199999951,
+        "max_ms": 92.12640900000224
+      },
+      {
+        "resolucao": 1200,
+        "amostras": 30,
+        "mediana_ms": 170.5716944999942,
+        "media_ms": 172.25410180000034,
+        "desvio_padrao_ms": 11.254221787217123,
+        "p95_ms": 185.34385109999894,
+        "min_ms": 153.39449199999677,
+        "max_ms": 214.21475900000075
+      }
+    ]
+  },
   "fontes": {
     "main.py": {
-      "sha256": "df779a520a414902c4f0e549a146ff81bd1b60b453b2ff77ee806d19dab4f485",
-      "linhas": 54,
+      "sha256": "e4aa2a4ff052282db8136a1e97a764f73a6e38f0fad0b5dab7e229e1cf8b2b9b",
+      "linhas": 57,
       "simbolos": {
         "configurar_plataforma_qt": 12,
         "main": 24
       }
     },
     "core/cosmologia.py": {
-      "sha256": "898b42c10dde43303be60f9282a60508a15a9405088de85132ca5cd339df4a17",
+      "sha256": "60c0246b924b5d6bcd11cde9bd3e01e36b56ae30d0fecfb4f771a7e5cd03928e",
       "linhas": 23,
       "simbolos": {
         "calcular_distancia": 6
       }
     },
     "core/equacoes.py": {
-      "sha256": "f7c9131d7b1d85562ba588b2989332077f0782a6f9dc0e4a61c65831557ca8cf",
-      "linhas": 60,
+      "sha256": "10b2fd4e6e7ad43338622f9669558fa64db45f43bee620d34944fff1d7df6427",
+      "linhas": 114,
       "simbolos": {
-        "SimuladorLente": 9,
-        "__init__": 10,
-        "atualizar_parametros": 18,
-        "equacao_lente_inversa": 35
+        "raio_einstein_pontual": 15,
+        "raio_einstein_sis": 23,
+        "SimuladorLente": 33,
+        "__init__": 34,
+        "calcular_raio_einstein": 50,
+        "atualizar_parametros": 57,
+        "equacao_lente_inversa": 84
       }
     },
     "core/geometria.py": {
-      "sha256": "ce607d308d7476829f445b63a30ca5dd9282b68384ef9b370f12be4f748e099d",
-      "linhas": 61,
+      "sha256": "46cb9be7223d0b4642dbf560c2e5103258aa927fa1051d4e6ae1c20c2146bc0e",
+      "linhas": 88,
       "simbolos": {
         "imagens_pontuais": 8,
-        "GeometriaRaios": 22,
-        "calcular_geometria": 33
+        "imagens_sis": 21,
+        "imagens": 40,
+        "GeometriaRaios": 48,
+        "calcular_geometria": 59
       }
     },
     "render/gerador_fonte.py": {
-      "sha256": "96f2369dcdb3fc860a56e53b2777cfc59ee8b6194aaa271dcc87357c7690b4f0",
+      "sha256": "fbbcfd7214508f0f6ec851ecb8335ea23f7ffdd40489f6f42a31627e8403a7d4",
       "linhas": 20,
       "simbolos": {
         "perfil_gaussiano": 3
       }
     },
     "render/ray_tracing.py": {
-      "sha256": "ccd028f0e5c55a9f7586fb72da893963532357f4cd6fd1eb24f6a8cfcbfd85a7",
-      "linhas": 66,
+      "sha256": "d202bd0bf0573043ee372c50d9a574d4ad31f247eeb368c6a3a30b1d42654f6a",
+      "linhas": 75,
       "simbolos": {
         "MotorRenderizacao": 5,
         "__init__": 6,
-        "renderizar_frame": 36,
-        "renderizar_telescopio": 50
+        "renderizar_frame": 38,
+        "renderizar_telescopio": 59
       }
     },
     "ui/janela.py": {
-      "sha256": "78471185c32a7d6002ec4371213fa1e527d6f6f7fa7d5c60ec4ba7816ffed4c6",
-      "linhas": 213,
+      "sha256": "6ec9389cecdfcde7c71a8d197b265f55f3ee7fef87e1b3a7f15cd9fe155f6ee2",
+      "linhas": 241,
       "simbolos": {
-        "JanelaSimulador": 15,
-        "__init__": 16,
-        "criar_slider": 145,
-        "adicionar_controle": 152,
-        "agendar_render": 162,
-        "alinhar_fonte": 166,
-        "alternar_modo": 173,
-        "exibir_imagem": 177,
-        "atualizar_render": 191
+        "JanelaSimulador": 20,
+        "__init__": 21,
+        "aplicar_tema": 133,
+        "criar_slider": 161,
+        "adicionar_controle": 168,
+        "agendar_render": 179,
+        "alinhar_fonte": 183,
+        "alterar_modelo": 190,
+        "atualizar_visibilidade_modelo": 195,
+        "alternar_modo": 200,
+        "exibir_imagem": 205,
+        "atualizar_render": 217
       }
     },
     "ui/diagrama.py": {
-      "sha256": "156f7a136087272e2fa5c661ddb6f825eea72c2e9e81baba93b577cd9f681d71",
-      "linhas": 144,
+      "sha256": "490098a059faa651f347d86fd0ff56b22e1b22a8f8365123137d7f5982c384ee",
+      "linhas": 147,
       "simbolos": {
-        "DiagramaRaios": 8,
-        "__init__": 10,
-        "atualizar": 20,
-        "projetar": 28,
-        "brilho": 34,
-        "texto": 47,
-        "seta": 53,
-        "paintEvent": 68
+        "DiagramaRaios": 9,
+        "__init__": 11,
+        "definir_tema": 22,
+        "atualizar": 26,
+        "projetar": 34,
+        "brilho": 40,
+        "texto": 53,
+        "seta": 59,
+        "paintEvent": 74
       }
     },
     "tests/test_visualizacoes.py": {
@@ -179,12 +264,80 @@
         "test_outros_ambientes_nao_sao_alterados": 24
       }
     },
-    "requeriments.txt": {
-      "sha256": "8c760ba92a710f7089f76d7de62060f20ae80b5e0073ef0c4a9f330e2ccd9977"
+    "tests/test_sis.py": {
+      "sha256": "ab3756365d02abfbec81144e352e17aab8aea17c31a5e0c1989130ed419a95f2",
+      "linhas": 176,
+      "simbolos": {
+        "ModeloSISTests": 17,
+        "ImagensSISTests": 55,
+        "RenderSISTests": 97,
+        "InterfaceSISTests": 128,
+        "setUp": 133,
+        "test_raio_de_einstein_sis": 21,
+        "test_raio_proporcional_ao_quadrado_de_sigma_v": 27,
+        "test_massa_nao_altera_sis": 32,
+        "test_troca_de_modelo_recalcula_raio": 37,
+        "test_deflexao_tem_modulo_constante": 44,
+        "test_centro_finito": 50,
+        "test_duas_imagens_dentro_do_raio": 60,
+        "test_uma_imagem_fora_do_raio": 70,
+        "test_anel_no_alinhamento": 76,
+        "test_solucoes_satisfazem_equacao_inversa": 80,
+        "test_raios_do_esquema_usam_a_sis": 87,
+        "test_anel_no_raio_de_einstein": 102,
+        "test_posicoes_medidas_das_duas_imagens": 108,
+        "test_fonte_fora_do_raio_tem_uma_imagem": 120,
+        "setUpClass": 130,
+        "tearDown": 139,
+        "visivel": 142,
+        "test_seletor_troca_modelo_e_controles": 145,
+        "test_sigma_v_atualiza_imagem_raio_e_esquema": 156,
+        "test_alinhar_preserva_modelo": 168
+      }
+    },
+    "tests/test_centro_singular.py": {
+      "sha256": "66db65d8a9a043a67266bb40203575b60b14459196fd1623ddd405ebd179a418",
+      "linhas": 57,
+      "simbolos": {
+        "lentes": 12,
+        "sem_mascara": 17,
+        "CentroSingularTests": 23,
+        "test_resolucao_impar_apaga_so_o_pixel_central": 24,
+        "test_anel_preservado_em_resolucao_impar": 36,
+        "test_resolucao_par_nao_muda": 46
+      }
+    },
+    "requirements.txt": {
+      "sha256": "c40054b8e3c4a260dc60adc2a99508c6fa018ac42d95e48e0a84dd5ce574bdc1"
     }
   },
   "UI_atualizar_sem_pintura": {
-    "mediana_ms": 58.56339499996466,
-    "p95_ms": 66.90362469953472
+    "amostras": 30,
+    "mediana_ms": 81.24195300000281,
+    "media_ms": 81.24685953333376,
+    "desvio_padrao_ms": 7.627392326255863,
+    "p95_ms": 92.34360709999656,
+    "min_ms": 65.60672999999895,
+    "max_ms": 99.0071290000003
+  },
+  "UI_atualizar_sem_pintura_por_modelo": {
+    "pontual": {
+      "amostras": 30,
+      "mediana_ms": 81.24195300000281,
+      "media_ms": 81.24685953333376,
+      "desvio_padrao_ms": 7.627392326255863,
+      "p95_ms": 92.34360709999656,
+      "min_ms": 65.60672999999895,
+      "max_ms": 99.0071290000003
+    },
+    "sis": {
+      "amostras": 30,
+      "mediana_ms": 79.934408499998,
+      "media_ms": 80.41441973333339,
+      "desvio_padrao_ms": 8.019380646152161,
+      "p95_ms": 92.86339814999813,
+      "min_ms": 62.28061699999898,
+      "max_ms": 97.28780599999709
+    }
   }
 }

@@ -37,7 +37,7 @@ def virgula(ax):
 
 def salvar(fig, nome):
     fig.tight_layout()
-    fig.savefig(SAIDA / nome, dpi=200)
+    fig.savefig(SAIDA / nome, dpi=300)
     plt.close(fig)
     print("gravado:", (SAIDA / nome).relative_to(ROOT))
 
@@ -111,16 +111,42 @@ salvar(fig, "grafico_sis_posicoes_imagens.png")
 # 5) Desempenho: tempo x número de pixels
 evid = DOCS / "evidencias_tecnicas.json"
 if evid.exists():
-    bench = json.loads(evid.read_text(encoding="utf-8"))["benchmarks"]
-    px = np.array([b["resolucao"] ** 2 for b in bench]) / 1e6
+    evid_data = json.loads(evid.read_text(encoding="utf-8"))
+    por_modelo = evid_data.get("benchmarks_por_modelo")
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    ax.plot(px, [b["mediana_ms"] for b in bench], "o-", label="Mediana")
-    ax.plot(px, [b["p95_ms"] for b in bench], "s--", label="Percentil 95")
-    for b, x in zip(bench, px):
-        ax.annotate(f"{b['resolucao']}×{b['resolucao']}", (x, b["mediana_ms"]),
-                    textcoords="offset points", xytext=(0, -20), ha="center", fontsize=9)
-    ax.margins(x=0.15, y=0.15)   # folga para os rótulos não tocarem as bordas
+    if por_modelo and "pontual" in por_modelo and "sis" in por_modelo:
+        estilos = [
+            ("pontual", "Massa pontual", "C0", "o-", "s--"),
+            ("sis", "SIS", "C1", "^-", "d:"),
+        ]
+        for chave, rotulo, cor, fmt_med, fmt_p95 in estilos:
+            bench = por_modelo[chave]
+            px = np.array([b["resolucao"] ** 2 for b in bench]) / 1e6
+            ax.plot(px, [b["mediana_ms"] for b in bench], fmt_med, color=cor,
+                    label=f"{rotulo} (mediana)")
+            ax.plot(px, [b["p95_ms"] for b in bench], fmt_p95, color=cor, alpha=0.75,
+                    label=f"{rotulo} (P95)")
+        bench_ref = por_modelo["pontual"]
+        px_ref = np.array([b["resolucao"] ** 2 for b in bench_ref]) / 1e6
+        for b, x in zip(bench_ref, px_ref):
+            y_min = min(b["mediana_ms"],
+                        next(s["mediana_ms"] for s in por_modelo["sis"]
+                             if s["resolucao"] == b["resolucao"]))
+            dx = 6 if b["resolucao"] == 1200 else 0
+            ax.annotate(f"{b['resolucao']}×{b['resolucao']}", (x, y_min),
+                        textcoords="offset points", xytext=(dx, -20), ha="center", fontsize=9)
+        ax.legend(loc="upper left", ncol=1, fontsize=8.5, framealpha=0.92)
+    else:
+        bench = evid_data["benchmarks"]
+        px = np.array([b["resolucao"] ** 2 for b in bench]) / 1e6
+        ax.plot(px, [b["mediana_ms"] for b in bench], "o-", label="Mediana")
+        ax.plot(px, [b["p95_ms"] for b in bench], "s--", label="Percentil 95")
+        for b, x in zip(bench, px):
+            ax.annotate(f"{b['resolucao']}×{b['resolucao']}", (x, b["mediana_ms"]),
+                        textcoords="offset points", xytext=(0, -20), ha="center", fontsize=9)
+        ax.legend()
+    ax.margins(x=0.15, y=0.18)   # folga para os rótulos não tocarem as bordas
     ax.set_xlabel("Número de pixels (milhões)")
     ax.set_ylabel("Tempo por quadro (ms)")
-    ax.legend(); virgula(ax)
+    virgula(ax)
     salvar(fig, "grafico_desempenho_resolucao.png")
