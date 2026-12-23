@@ -145,3 +145,10 @@ class DiagramaRaios(QWidget):
         self.texto(p, 8, 94, 175, "Fonte de luz", tamanho=11)
         self.texto(p, lente.x() - 100, 94, 200, "A gravidade desvia a luz", tamanho=11)
         self.texto(p, 663, 94, 188, "Telescópio", tamanho=11)
+        p.setPen(QColor(*self.tema["estrelas"], 190))
+        p.setFont(QFont("Sans Serif", 9))
+        p.drawText(
+            QRectF(20, 522, 820, 28),
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+            "Nota: direções transversais ampliadas fora de escala para visualização.",
+        )

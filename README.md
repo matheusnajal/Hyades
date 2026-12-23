@@ -109,14 +109,14 @@ As demais figuras estão em `docs/figuras/`:
 | `graficos/grafico_sis_posicoes_imagens.png` | $\theta_\pm$ medido e analítico (SIS) |
 | `graficos/grafico_desempenho_resolucao.png` | Tempo por quadro em função da resolução |
 
-O tempo de processamento por quadro registrado foi de cerca de 80 ms (mediana) para 800 × 800 pixels, com crescimento aproximadamente linear no número de pixels. São observações de um único ambiente (backend *offscreen*, sem isolamento de CPU), não garantias de desempenho.
+O tempo de processamento por quadro registrado (mediana de 30 rodadas em 800 × 800 pixels) foi de 86,6 ms na massa pontual e 69,5 ms na SIS, com crescimento aproximadamente linear no número de pixels ($O(N^2)$). São observações de um único ambiente (backend *offscreen*, sem isolamento de CPU), não garantias de desempenho.
 
 ## Instalação e uso
 
 Requer Python 3 (validado com 3.14) e um ambiente gráfico capaz de executar Qt 6.
 
 ```sh
-git clone https://github.com/Exsideribus/Simulador-de-Lente-Gravitacional.git
+git clone https://github.com/matheusnajal/Simulador-de-Lente-Gravitacional.git
 cd Simulador-de-Lente-Gravitacional
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -137,9 +137,9 @@ A janela abre com o perfil de massa pontual e a fonte alinhada, exibindo o anel 
 | Lente | Dispersão $\sigma_v$ (SIS) | 150 a 400 km/s |
 | Lente | Alinhar · formar anel | centraliza fonte e observador |
 | Observador | Posição X e Y | ±20 kpc comóveis |
-| Imagem | Ver em infravermelho / Voltar ao anel azul | alterna a paleta |
+| Imagem | Ver mapa de intensidade (falsa cor) / Voltar à visão telescópica | alterna a paleta |
 
-O valor atual de $\theta_E$ é exibido na interface. O modo "infravermelho" é apenas uma visualização em falsa cor da mesma intensidade; não há modelo espectral.
+O valor atual de $\theta_E$ é exibido na interface. O mapa de intensidade utiliza a paleta *inferno* em falsa cor sobre o mesmo campo escalar calculado (sem modelo espectral), enquanto o esquema de raios tem direções transversais ampliadas fora de escala.
 
 <table>
 <tr>
@@ -210,6 +210,10 @@ O [relatório técnico](docs/RELATORIO_TECNICO.md) detalha símbolos e unidades,
 - Narayan, R.; Bartelmann, M. *Lectures on Gravitational Lensing*. arXiv:astro-ph/9606001, 1996.
 - Planck Collaboration. Planck 2018 results. VI. Cosmological parameters. *Astronomy & Astrophysics*, 641, A6, 2020.
 - Astropy Collaboration. The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project. *The Astrophysical Journal*, 935, 167, 2022.
+
+## Como citar
+
+Se utilizar este simulador em atividades acadêmicas ou didáticas, consulte o arquivo [CITATION.cff](CITATION.cff) (ou utilize o botão **Cite this repository** no GitHub).
 
 ## Licença
 

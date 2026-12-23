@@ -52,7 +52,7 @@ class JanelaSimulador(QMainWindow):
         paineis.addLayout(imagem, stretch=1)
         paineis.addLayout(esquema, stretch=1)
         self.titulo_imagem = QLabel("VISÃO DO TELESCÓPIO")
-        self.titulo_esquema = QLabel("TRAJETÓRIA DA LUZ")
+        self.titulo_esquema = QLabel("TRAJETÓRIA DA LUZ (esquema fora de escala)")
         imagem.addWidget(self.titulo_imagem)
         esquema.addWidget(self.titulo_esquema)
 
@@ -70,9 +70,12 @@ class JanelaSimulador(QMainWindow):
         self.diagrama = DiagramaRaios()
         esquema.addWidget(self.diagrama, stretch=1)
 
-        self.botao_modo = QPushButton("Ver em infravermelho")
+        self.botao_modo = QPushButton("Ver mapa de intensidade (falsa cor)")
         self.botao_modo.setCheckable(True)
-        self.botao_modo.setToolTip("Alterna a aparência da imagem sem alterar os parâmetros físicos.")
+        self.botao_modo.setToolTip(
+            "Alterna entre a visão telescópica ilustrativa e a intensidade escalar "
+            "em falsa cor (paleta inferno), sem alterar os parâmetros físicos."
+        )
         self.botao_modo.toggled.connect(self.alternar_modo)
         imagem.addWidget(self.botao_modo)
         # Reserva a mesma altura do botão para alinhar os dois painéis.
@@ -206,13 +209,13 @@ class JanelaSimulador(QMainWindow):
         if self.modo_infravermelho:
             self.img_item.setLookupTable(self.lut_infravermelho)
             self.img_item.setImage(self.frame, autoLevels=False, levels=(0, 255))
-            self.titulo_imagem.setText("VISÃO EM INFRAVERMELHO")
-            self.botao_modo.setText("Voltar ao anel azul")
+            self.titulo_imagem.setText("MAPA DE INTENSIDADE (FALSA COR · PALETA INFERNO)")
+            self.botao_modo.setText("Voltar à visão telescópica")
         else:
             self.img_item.setLookupTable(None)
             self.img_item.setImage(self.frame_telescopio, autoLevels=False, levels=(0, 255))
             self.titulo_imagem.setText("VISÃO DO TELESCÓPIO")
-            self.botao_modo.setText("Ver em infravermelho")
+            self.botao_modo.setText("Ver mapa de intensidade (falsa cor)")
 
     def atualizar_render(self):
         self.timer_render.stop()

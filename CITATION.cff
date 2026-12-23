@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+type: software
+title: "Simulador de Lente Gravitacional"
+message: "Se você utilizar este software em atividades acadêmicas ou didáticas, por favor cite-o utilizando os metadados abaixo."
+version: "1.0.0"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/matheusnajal/Simulador-de-Lente-Gravitacional"
+# Após vincular o repositório ao Zenodo e criar a release v1.0.0, descomente e preencha o DOI:
+# doi: "10.5281/zenodo.XXXXXXX"
+abstract: >-
+  Simulador computacional interativo e de código aberto em Python para o estudo
+  geométrico e didático do lenteamento gravitacional forte nas aproximações de
+  campo fraco, lente fina e cosmologia Lambda-CDM plana, implementando os perfis
+  de massa pontual e Esfera Isotérmica Singular (SIS) com traçado inverso de
+  raios vetorizado e diagrama sincronizado das trajetórias luminosas.
+keywords:
+  - gravitational-lensing
+  - einstein-ring
+  - singular-isothermal-sphere
+  - physics-education
+  - astrophysics
+  - ray-tracing
+  - python
+authors:
+  - family-names: "Fernandes"
+    given-names: "Karen Moura"
+    affiliation: "Universidade de Fortaleza (UNIFOR)"
+    orcid: "https://orcid.org/0009-0000-2713-0129"
+  - family-names: "Cruz"
+    given-names: "Matheus Najal"
+    affiliation: "Universidade de Fortaleza (UNIFOR)"
+    orcid: "https://orcid.org/0009-0008-8818-1948"
+  - family-names: "Silva"
+    given-names: "Paulo Henrique Pereira"
+    affiliation: "Universidade de Fortaleza (UNIFOR)"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # preencher se possuir ORCID
