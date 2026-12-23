@@ -6,8 +6,7 @@ version: "1.0.0"
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/matheusnajal/Simulador-de-Lente-Gravitacional"
-# Após vincular o repositório ao Zenodo e criar a release v1.0.0, descomente e preencha o DOI:
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.25580742"
 abstract: >-
   Simulador computacional interativo e de código aberto em Python para o estudo
   geométrico e didático do lenteamento gravitacional forte nas aproximações de
@@ -34,4 +33,4 @@ authors:
   - family-names: "Silva"
     given-names: "Paulo Henrique Pereira"
     affiliation: "Universidade de Fortaleza (UNIFOR)"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # preencher se possuir ORCID
+    orcid: "https://orcid.org/0000-0003-4265-2245"

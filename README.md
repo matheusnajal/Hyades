@@ -1,5 +1,7 @@
 # Simulador de Lente Gravitacional
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25580742.svg)](https://doi.org/10.5281/zenodo.25580742)
+
 Simulador interativo de lente gravitacional forte, escrito em Python. A imagem observada de uma galáxia de fundo é obtida por *ray tracing* inverso a partir da equação da lente fina, com distâncias de diâmetro angular em cosmologia ΛCDM plana, e é exibida ao lado de um esquema em perspectiva dos raios entre fonte, lente e observador. Dois perfis de massa estão implementados: **massa pontual** e **Esfera Isotérmica Singular (SIS)**.
 
 O trabalho tem finalidade didática e acadêmica. Posição e forma das imagens decorrem exclusivamente da equação da lente; cores, textura e brilho da galáxia lente são apenas ilustrativos.
@@ -213,7 +215,7 @@ O [relatório técnico](docs/RELATORIO_TECNICO.md) detalha símbolos e unidades,
 
 ## Como citar
 
-Se utilizar este simulador em atividades acadêmicas ou didáticas, consulte o arquivo [CITATION.cff](CITATION.cff) (ou utilize o botão **Cite this repository** no GitHub).
+Se utilizar este simulador em atividades acadêmicas ou didáticas, consulte o arquivo [CITATION.cff](CITATION.cff) (ou utilize o botão **Cite this repository** no GitHub) e cite a versão arquivada no Zenodo: DOI [10.5281/zenodo.25580742](https://doi.org/10.5281/zenodo.25580742).
 
 ## Licença
 
