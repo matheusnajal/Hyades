@@ -196,14 +196,11 @@ No PowerShell, defina antes `$env:QT_QPA_PLATFORM="offscreen"`. `gerar_figuras_r
 │   └── tema.py             Paletas de cores
 ├── tests/                  Testes automatizados (unittest)
 └── docs/
-    ├── RELATORIO_TECNICO.md
     ├── medicoes.py, coletar_evidencias.py
     ├── gerar_graficos.py, gerar_figuras_resultados.py
     ├── *.json              Resultados registrados
     └── figuras/            Capturas, gráficos e imagens simuladas
 ```
-
-O [relatório técnico](docs/RELATORIO_TECNICO.md) documenta a auditoria inicial (versão com massa pontual: símbolos, dedução de $\theta_E$, construção dos raios e precisão numérica). A documentação completa da versão atual (incluindo o perfil SIS, a regularização do centro singular, os 33 testes e o benchmark atualizado) encontra-se neste README e nos arquivos `docs/*.json`.
 
 ## Limitações
 
