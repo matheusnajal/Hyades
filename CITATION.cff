@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 type: software
-title: "Simulador de Lente Gravitacional"
-message: "Se você utilizar este software em atividades acadêmicas ou didáticas, por favor cite-o utilizando os metadados abaixo."
+title: "Hyades: Simulador de Lente Gravitacional"
+message: "Se você utilizar o Hyades em atividades acadêmicas ou didáticas, por favor cite-o utilizando os metadados abaixo."
 version: "1.0.0"
 date-released: "2026-12-23"
 license: MIT
-repository-code: "https://github.com/matheusnajal/Simulador-de-Lente-Gravitacional"
+repository-code: "https://github.com/matheusnajal/Hyades"
 doi: "10.5281/zenodo.25580742"
 abstract: >-
   Simulador computacional interativo e de código aberto em Python para o estudo
@@ -14,6 +14,7 @@ abstract: >-
   de massa pontual e Esfera Isotérmica Singular (SIS) com traçado inverso de
   raios vetorizado e diagrama sincronizado das trajetórias luminosas.
 keywords:
+  - hyades
   - gravitational-lensing
   - einstein-ring
   - singular-isothermal-sphere

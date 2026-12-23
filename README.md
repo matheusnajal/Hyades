@@ -1,8 +1,8 @@
-# Simulador de Lente Gravitacional
+# Hyades — Simulador de Lente Gravitacional
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25580742.svg)](https://doi.org/10.5281/zenodo.25580742)
 
-Simulador interativo de lente gravitacional forte, escrito em Python. A imagem observada de uma galáxia de fundo é obtida por *ray tracing* inverso a partir da equação da lente fina, com distâncias de diâmetro angular em cosmologia ΛCDM plana, e é exibida ao lado de um esquema em perspectiva dos raios entre fonte, lente e observador. Dois perfis de massa estão implementados: **massa pontual** e **Esfera Isotérmica Singular (SIS)**.
+**Hyades** é um simulador interativo de lente gravitacional forte, escrito em Python — batizado em homenagem ao aglomerado estelar das Híades, cujas estrelas posicionadas atrás do Sol durante o eclipse de 29 de maio de 1919 em Sobral (CE) confirmaram a deflexão gravitacional da luz. A imagem observada de uma galáxia de fundo é obtida por *ray tracing* inverso a partir da equação da lente fina, com distâncias de diâmetro angular em cosmologia ΛCDM plana, e é exibida ao lado de um esquema em perspectiva dos raios entre fonte, lente e observador. Dois perfis de massa estão implementados: **massa pontual** e **Esfera Isotérmica Singular (SIS)**.
 
 O trabalho tem finalidade didática e acadêmica. Posição e forma das imagens decorrem exclusivamente da equação da lente; cores, textura e brilho da galáxia lente são apenas ilustrativos.
 
@@ -118,8 +118,8 @@ O tempo de processamento por quadro registrado (mediana de 30 rodadas em 800 × 
 Requer Python 3 (validado com 3.14) e um ambiente gráfico capaz de executar Qt 6.
 
 ```sh
-git clone https://github.com/matheusnajal/Simulador-de-Lente-Gravitacional.git
-cd Simulador-de-Lente-Gravitacional
+git clone https://github.com/matheusnajal/Hyades.git
+cd Hyades
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

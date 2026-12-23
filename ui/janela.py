@@ -28,7 +28,7 @@ class JanelaSimulador(QMainWindow):
         self.escala_observador = 0.5  # kpc comóveis por passo
         self.modo_infravermelho = False
         self.linhas = {}
-        self.setWindowTitle("Simulador de Lente Gravitacional - Ray Tracing")
+        self.setWindowTitle("Hyades — Simulador de Lente Gravitacional")
         self.resize(1440, 900)
         self.setMinimumSize(960, 660)
         self.timer_render = QTimer(self)
@@ -41,7 +41,7 @@ class JanelaSimulador(QMainWindow):
         layout.setSpacing(12)
         self.setCentralWidget(widget_central)
 
-        titulo = QLabel("Lente gravitacional · da trajetória da luz à imagem")
+        titulo = QLabel("Hyades · lente gravitacional: da trajetória da luz à imagem")
         titulo.setStyleSheet("font-size: 20px; font-weight: 600;")
         layout.addWidget(titulo)
         paineis = QHBoxLayout()
